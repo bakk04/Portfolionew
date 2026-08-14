@@ -1,50 +1,35 @@
-import { About, Blog, Gallery, Home, Newsletter, Person, Social, Work } from "@/types";
+import { About, Blog, Contact, Gallery, Home, Newsletter, Person, Social, Work } from "@/types";
 import { Line, Row, Text } from "@once-ui-system/core";
 
 const person: Person = {
-  firstName: "Selene",
-  lastName: "Yu",
-  name: `Selene Yu`,
-  role: "Design Engineer",
+  firstName: "Younes",
+  lastName: "Bakkali Terghi",
+  name: "Younes Bakkali Terghi",
+  role: "Élève Ingénieur en Génie Informatique | Développeur Full Stack",
   avatar: "/images/avatar.jpg",
-  email: "example@gmail.com",
-  location: "Asia/Jakarta", // Expecting the IANA time zone identifier, e.g., 'Europe/Vienna'
-  languages: ["English", "Bahasa"], // optional: Leave the array empty if you don't want to display languages
-  locale: "en", // BCP 47 language tag for the HTML lang attribute, e.g., 'en', 'ja', 'zh-TW'
+  email: "younessbakkali09@gmail.com",
+  location: "Africa/Casablanca", // IANA timezone pour le calcul de l'heure
+  languages: ["Français (B2)", "Anglais (B2)", "Arabe (Maternelle)"],
+  locale: "fr",
 };
 
 const newsletter: Newsletter = {
-  display: true,
-  title: <>Subscribe to {person.firstName}'s Newsletter</>,
-  description: <>My weekly newsletter about creativity and engineering</>,
+  display: false,
+  title: <>Suivez les projets de {person.firstName}</>,
+  description: <>Développement logiciel, architectures web, microservices et ingénierie informatique</>,
 };
 
 const social: Social = [
-  // Links are automatically displayed.
-  // Import new icons in /once-ui/icons.ts
-  // Set essentials: true for links you want to show on the about page
   {
     name: "GitHub",
     icon: "github",
-    link: "https://github.com/once-ui-system",
+    link: "https://github.com/bakk04",
     essential: true,
   },
   {
     name: "LinkedIn",
     icon: "linkedin",
-    link: "https://www.linkedin.com/company/once-ui/",
-    essential: true,
-  },
-  {
-    name: "Instagram",
-    icon: "instagram",
-    link: "https://www.instagram.com/once_ui/",
-    essential: false,
-  },
-  {
-    name: "Threads",
-    icon: "threads",
-    link: "https://www.threads.com/@once_ui",
+    link: "https://linkedin.com/in/younes-bakkali-terghi",
     essential: true,
   },
   {
@@ -53,41 +38,47 @@ const social: Social = [
     link: `mailto:${person.email}`,
     essential: true,
   },
+  {
+    name: "CV (PDF)",
+    icon: "document",
+    link: "/CV_Younes_Bakkali_Terghi.pdf",
+    essential: true,
+  },
 ];
 
 const home: Home = {
   path: "/",
   image: "/images/og/home.jpg",
-  label: "Home",
-  title: `${person.name}'s Portfolio`,
-  description: `Portfolio website showcasing my work as a ${person.role}`,
-  headline: <>Building bridges between design and code</>,
+  label: "Accueil",
+  title: `${person.name} | Portfolio`,
+  description: `Portfolio de ${person.name}, élève ingénieur en génie informatique et réseaux et développeur Full Stack à l'EMSI Rabat.`,
+  headline: <>Élève Ingénieur & Développeur Full Stack</>,
   featured: {
     display: true,
     title: (
       <Row gap="12" vertical="center">
-        <strong className="ml-4">Once UI</strong>{" "}
+        <strong className="ml-4">AgroMind AI</strong>{" "}
         <Line background="brand-alpha-strong" vert height="20" />
         <Text marginRight="4" onBackground="brand-medium">
-          Featured work
+          Projet à la une
         </Text>
       </Row>
     ),
-    href: "/work/building-once-ui-a-customizable-design-system",
+    href: "/work/agromind-ai",
   },
   subline: (
     <>
-      I'm {person.firstName}, a {person.role.toLowerCase()} at{" "}
-      <Text as="span" size="xl" weight="strong">ONCE UI</Text>, where I craft intuitive <br /> user experiences. After hours, I build my own projects.
+      Younes Bakkali Terghi — 5ème année à l'{" "}
+      <Text as="span" size="xl" weight="strong">EMSI Rabat</Text>, passionné par Java / Spring Boot, les architectures Full Stack et les systèmes connectés. À la recherche d'un stage PFE 2027.
     </>
   ),
 };
 
 const about: About = {
   path: "/about",
-  label: "About",
-  title: `About – ${person.name}`,
-  description: `Meet ${person.name}, ${person.role} from ${person.location}`,
+  label: "À propos",
+  title: `À propos – ${person.name}`,
+  description: `Découvrez le parcours, les compétences et les expériences de ${person.name}.`,
   tableOfContent: {
     display: true,
     subItems: false,
@@ -96,60 +87,46 @@ const about: About = {
     display: true,
   },
   calendar: {
-    display: true,
-    link: "https://cal.com",
+    display: false,
+    link: "",
   },
   intro: {
     display: true,
-    title: "Introduction",
+    title: "Présentation",
     description: (
       <>
-        {person.firstName} is a {person.location.split("/")[1]?.replace("_", " ")}-based {person.role.toLowerCase()} with a passion for transforming complex challenges
-        into simple, elegant design solutions. Their work spans digital interfaces, interactive
-        experiences, and the convergence of design and technology.
+        Élève ingénieur en 5ème année à l'EMSI Rabat (spécialité Développement Digital et Systèmes d'Information), je conçois des applications web et logicielles robustes en Java / Spring Boot et technologies Full Stack modernes. Rigoureux et orienté solutions, je suis activement à la recherche d'un stage de fin d'études (PFE 2027).
       </>
     ),
   },
   work: {
-    display: true, // set to false to hide this section
-    title: "Work Experience",
+    display: true,
+    title: "Expérience professionnelle",
     experiences: [
       {
-        company: "FLY",
-        timeframe: "2022 - Present",
-        role: "Senior Design Engineer",
+        company: "Ministère de l'Économie et des Finances (MEF)",
+        timeframe: "07/2026 – 08/2026",
+        role: "Stagiaire Développeur Full Stack — Direction DAAG | Rabat",
         achievements: [
           <>
-            Redesigned the UI/UX for the FLY platform, resulting in a 20% increase in user
-            engagement and 30% faster load times.
+            Conception et développement d'une plateforme de e-recrutement (Next.js, microservices, Prisma) pour moderniser les recrutements de la direction.
           </>,
           <>
-            Spearheaded the integration of AI tools into design workflows, enabling designers to
-            iterate 50% faster.
+            Mise en place de couches de sécurité avancées (authentification, gestion des accès) et intégration d'une fonctionnalité basée sur le RAG.
           </>,
         ],
-        images: [
-          // optional: leave the array empty if you don't want to display images
-          {
-            src: "/images/projects/project-01/cover-01.jpg",
-            alt: "Once UI Project",
-            width: 16,
-            height: 9,
-          },
-        ],
+        images: [],
       },
       {
-        company: "Creativ3",
-        timeframe: "2018 - 2022",
-        role: "Lead Designer",
+        company: "Beinterim",
+        timeframe: "07/2024 – 08/2024",
+        role: "Stagiaire Développeur Full Stack & IA — Salé",
         achievements: [
           <>
-            Developed a design system that unified the brand across multiple platforms, improving
-            design consistency by 40%.
+            Développement d'une plateforme full-stack réduisant le temps de tri des candidatures de 40%, avec un modèle ML (Parsing CV) atteignant 85% de précision.
           </>,
           <>
-            Led a cross-functional team to launch a new product line, contributing to a 15% increase
-            in overall company revenue.
+            Architecture backend et API REST n'ayant connu aucune interruption de service durant le stage.
           </>,
         ],
         images: [],
@@ -157,77 +134,101 @@ const about: About = {
     ],
   },
   studies: {
-    display: true, // set to false to hide this section
-    title: "Studies",
+    display: true,
+    title: "Formation",
     institutions: [
       {
-        name: "University of Jakarta",
-        description: <>Studied software engineering.</>,
+        name: "EMSI (École Marocaine des Sciences de l'Ingénieur) | Rabat",
+        description: (
+          <>
+            Diplôme d'Ingénieur en Génie Informatique et Réseaux (2024 – 2027 prévu) — 5ème année, spécialité Développement Digital & Systèmes d'Information (année de PFE).
+          </>
+        ),
       },
       {
-        name: "Build the Future",
-        description: <>Studied online marketing and personal branding.</>,
+        name: "EMSI | Rabat",
+        description: (
+          <>
+            Classes Préparatoires Intégrées (Sciences de l'Ingénieur) (2022 – 2024).
+          </>
+        ),
       },
     ],
   },
   technical: {
-    display: true, // set to false to hide this section
-    title: "Technical skills",
+    display: true,
+    title: "Compétences techniques",
     skills: [
       {
-        title: "Figma",
+        title: "Backend & Architecture",
         description: (
-          <>Able to prototype in Figma with Once UI with unnatural speed.</>
+          <>Développement d'architectures backend robustes, microservices et APIs RESTful performantes.</>
         ),
         tags: [
-          {
-            name: "Figma",
-            icon: "figma",
-          },
-        ],
-        // optional: leave the array empty if you don't want to display images
-        images: [
-          {
-            src: "/images/projects/project-01/cover-02.jpg",
-            alt: "Project image",
-            width: 16,
-            height: 9,
-          },
-          {
-            src: "/images/projects/project-01/cover-03.jpg",
-            alt: "Project image",
-            width: 16,
-            height: 9,
-          },
+          { name: "Java", icon: "java" },
+          { name: "Spring Boot", icon: "springboot" },
+          { name: "ASP.NET", icon: "dotnet" },
+          { name: "Python", icon: "python" },
+          { name: "Node.js", icon: "nodejs" },
+          { name: "Django", icon: "django" },
+          { name: "API REST", icon: "rocket" },
+          { name: "Microservices", icon: "grid" },
         ],
       },
       {
-        title: "Next.js",
+        title: "Frontend & Mobile",
         description: (
-          <>Building next gen apps with Next.js + Once UI + Supabase.</>
+          <>Conception d'interfaces web réactives, PWA et applications mobiles.</>
         ),
         tags: [
-          {
-            name: "JavaScript",
-            icon: "javascript",
-          },
-          {
-            name: "Next.js",
-            icon: "nextjs",
-          },
-          {
-            name: "Supabase",
-            icon: "supabase",
-          },
+          { name: "React.js", icon: "react" },
+          { name: "Next.js", icon: "nextjs" },
+          { name: "JavaScript", icon: "javascript" },
+          { name: "HTML / Tailwind CSS", icon: "tailwind" },
+          { name: "React Native", icon: "react" },
+          { name: "C++", icon: "cplusplus" },
         ],
-        // optional: leave the array empty if you don't want to display images
-        images: [
-          {
-            src: "/images/projects/project-01/cover-04.jpg",
-            alt: "Project image",
-            width: 16,
-            height: 9,
-          },
+      },
+      {
+        title: "Bases de données",
+        description: (
+          <>Modélisation et administration de bases de données relationnelles et NoSQL.</>
+        ),
+        tags: [
+          { name: "PostgreSQL", icon: "postgresql" },
+          { name: "MySQL", icon: "mysql" },
+          { name: "Oracle", icon: "oracle" },
+          { name: "SQL Server", icon: "database" },
+          { name: "MongoDB", icon: "mongodb" },
+          { name: "Cassandra", icon: "database" },
+          { name: "Redis", icon: "redis" },
+        ],
+      },
+      {
+        title: "Tests & Outils",
+        description: (
+          <>Automatisation des tests logiciels, conteneurisation et méthodologies de gestion agiles.</>
+        ),
+        tags: [
+          { name: "Postman", icon: "postman" },
+          { name: "Selenium", icon: "selenium" },
+          { name: "Playwright", icon: "playwright" },
+          { name: "Git", icon: "git" },
+          { name: "Docker", icon: "docker" },
+          { name: "Agile / Scrum", icon: "check" },
+        ],
+      },
+      {
+        title: "Certifications",
+        description: (
+          <>Certifications professionnelles et académiques validées.</>
+        ),
+        tags: [
+          { name: "Java SE 17 Developer (Oracle)", icon: "java" },
+          { name: "Python Data Science (Coursera)", icon: "python" },
+          { name: "React Native & Android Native (Coursera)", icon: "react" },
+          { name: "Méthodologies Agile / Scrum (Certifié)", icon: "check" },
+          { name: "Programmation C++ (EPFL)", icon: "cplusplus" },
         ],
       },
     ],
@@ -237,70 +238,30 @@ const about: About = {
 const blog: Blog = {
   path: "/blog",
   label: "Blog",
-  title: "Writing about design and tech...",
-  description: `Read what ${person.name} has been up to recently`,
-  // Create new blog posts by adding a new .mdx file to app/blog/posts
-  // All posts will be listed on the /blog route
+  title: "Articles & Veille Technique",
+  description: `Publications et retours d'expérience par ${person.name}`,
 };
 
 const work: Work = {
   path: "/work",
-  label: "Work",
-  title: `Projects – ${person.name}`,
-  description: `Design and dev projects by ${person.name}`,
-  // Create new project pages by adding a new .mdx file to app/blog/posts
-  // All projects will be listed on the /home and /work routes
+  label: "Projets",
+  title: `Projets – ${person.name}`,
+  description: `Projets et réalisations techniques de ${person.name}`,
 };
 
 const gallery: Gallery = {
   path: "/gallery",
-  label: "Gallery",
-  title: `Photo gallery – ${person.name}`,
-  description: `A photo collection by ${person.name}`,
-  // Images by https://lorant.one
-  // These are placeholder images, replace with your own
-  images: [
-    {
-      src: "/images/gallery/horizontal-1.jpg",
-      alt: "image",
-      orientation: "horizontal",
-    },
-    {
-      src: "/images/gallery/vertical-4.jpg",
-      alt: "image",
-      orientation: "vertical",
-    },
-    {
-      src: "/images/gallery/horizontal-3.jpg",
-      alt: "image",
-      orientation: "horizontal",
-    },
-    {
-      src: "/images/gallery/vertical-1.jpg",
-      alt: "image",
-      orientation: "vertical",
-    },
-    {
-      src: "/images/gallery/vertical-2.jpg",
-      alt: "image",
-      orientation: "vertical",
-    },
-    {
-      src: "/images/gallery/horizontal-2.jpg",
-      alt: "image",
-      orientation: "horizontal",
-    },
-    {
-      src: "/images/gallery/horizontal-4.jpg",
-      alt: "image",
-      orientation: "horizontal",
-    },
-    {
-      src: "/images/gallery/vertical-3.jpg",
-      alt: "image",
-      orientation: "vertical",
-    },
-  ],
+  label: "Galerie",
+  title: `Galerie – ${person.name}`,
+  description: `Collection visuelle et réalisations de ${person.name}`,
+  images: [],
 };
 
-export { person, social, newsletter, home, about, blog, work, gallery };
+const contact: Contact = {
+  path: "/contact",
+  label: "Contact",
+  title: `Contact – ${person.name}`,
+  description: `Prendre contact avec ${person.name} : email, téléphone, LinkedIn, GitHub et localisation.`,
+};
+
+export { person, social, newsletter, home, about, blog, work, gallery, contact };

@@ -12,6 +12,11 @@ import {
   HiOutlineDocument,
   HiOutlineGlobeAsiaAustralia,
   HiOutlineRocketLaunch,
+  HiOutlineCodeBracket,
+  HiOutlineCheckBadge,
+  HiPhone,
+  HiOutlineMapPin,
+  HiOutlineClipboardDocument,
 } from "react-icons/hi2";
 
 import {
@@ -20,6 +25,7 @@ import {
   PiGridFourDuotone,
   PiBookBookmarkDuotone,
   PiImageDuotone,
+  PiChatCircleDotsDuotone,
 } from "react-icons/pi";
 
 import {
@@ -27,9 +33,44 @@ import {
   SiNextdotjs,
   SiFigma,
   SiSupabase,
+  SiReact,
+  SiSpringboot,
+  SiPython,
+  SiCplusplus,
+  SiNodedotjs,
+  SiDjango,
+  SiDotnet,
+  SiPostgresql,
+  SiMysql,
+  SiMongodb,
+  SiRedis,
+  SiOracle,
+  SiDocker,
+  SiGit,
+  SiTailwindcss,
+  SiPostman,
+  SiSelenium,
+  SiTestinglibrary,
+  SiPrisma,
 } from "react-icons/si";
 
-import { FaDiscord, FaGithub, FaLinkedin, FaX, FaThreads, FaInstagram, FaXTwitter, FaFacebook, FaPinterest, FaWhatsapp, FaReddit, FaTelegram, } from "react-icons/fa6";
+import {
+  FaDiscord,
+  FaGithub,
+  FaLinkedin,
+  FaX,
+  FaThreads,
+  FaInstagram,
+  FaXTwitter,
+  FaFacebook,
+  FaPinterest,
+  FaWhatsapp,
+  FaReddit,
+  FaTelegram,
+  FaJava,
+  FaCheck,
+  FaDatabase,
+} from "react-icons/fa6";
 
 export const iconLibrary: Record<string, IconType> = {
   arrowUpRight: HiArrowUpRight,
@@ -43,6 +84,10 @@ export const iconLibrary: Record<string, IconType> = {
   calendar: HiCalendarDays,
   home: PiHouseDuotone,
   gallery: PiImageDuotone,
+  contact: PiChatCircleDotsDuotone,
+  phone: HiPhone,
+  location: HiOutlineMapPin,
+  copy: HiOutlineClipboardDocument,
   discord: FaDiscord,
   eye: HiOutlineEye,
   eyeOff: HiOutlineEyeSlash,
@@ -64,6 +109,30 @@ export const iconLibrary: Record<string, IconType> = {
   reddit: FaReddit,
   telegram: FaTelegram,
   instagram: FaInstagram,
+  java: FaJava,
+  springboot: SiSpringboot,
+  python: SiPython,
+  cplusplus: SiCplusplus,
+  react: SiReact,
+  nodejs: SiNodedotjs,
+  django: SiDjango,
+  dotnet: SiDotnet,
+  postgresql: SiPostgresql,
+  mysql: SiMysql,
+  oracle: SiOracle,
+  database: FaDatabase,
+  mongodb: SiMongodb,
+  redis: SiRedis,
+  docker: SiDocker,
+  git: SiGit,
+  tailwind: SiTailwindcss,
+  postman: SiPostman,
+  selenium: SiSelenium,
+  playwright: SiTestinglibrary,
+  prisma: SiPrisma,
+  check: FaCheck,
+  code: HiOutlineCodeBracket,
+  badge: HiOutlineCheckBadge,
 };
 
 export type IconLibrary = typeof iconLibrary;

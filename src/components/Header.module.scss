@@ -1,5 +1,11 @@
 @use "./breakpoints.scss" as breakpoints;
 
+.position {
+    position: sticky;
+    top: 0;
+    z-index: 99;
+}
+
 .mask {
     pointer-events: none;
     backdrop-filter: blur(0.5rem);
@@ -10,12 +16,9 @@
 
 @media (max-width: breakpoints.$s) {
     .position {
-        top: auto;
-        bottom: var(--static-space-24);
-    }
-
-    .mask {
-        transform: rotate(180deg);
-        bottom: 0;
+        top: 0;
+        bottom: auto;
+        padding-top: var(--static-space-8);
+        padding-bottom: var(--static-space-8);
     }
 }
